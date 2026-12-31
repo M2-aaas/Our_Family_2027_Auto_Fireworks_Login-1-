@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#08101f">
+    <title>Our Family • 2027</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            margin: 0;
+            min-height: 100%;
+            font-family: Tahoma, Arial, sans-serif
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100svh;
+            background: #07101e url('assets/login-background.png') center center/cover fixed no-repeat;
+            display: grid;
+            place-items: center;
+            padding: 22px;
+            color: #fff4df
+        }
+
+        body:before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg, #03081735, #03081780);
+            pointer-events: none
+        }
+
+        .card {
+            position: relative;
+            width: min(390px, 94vw);
+            padding: 30px 24px 26px;
+            text-align: center;
+            border: 1px solid #e9c17b88;
+            border-radius: 24px;
+            background: #07132670;
+            backdrop-filter: blur(7px);
+            box-shadow: 0 18px 65px #0008, 0 0 35px #e7aa4b22
+        }
+
+        .mark {
+            font-size: 2.4rem
+        }
+
+        .eyebrow {
+            font-size: .78rem;
+            letter-spacing: 3px;
+            color: #ffdda0;
+            margin-top: 10px
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            color: #ffe0a2;
+            font-size: 2.35rem;
+            margin: 10px 0;
+            text-shadow: 0 0 18px #d58c3b
+        }
+
+        p {
+            color: #f6e4c9;
+            line-height: 1.8;
+            margin: 8px 0 22px
+        }
+
+        a {
+            display: block;
+            text-decoration: none;
+            border: 1px solid #ffe0a0;
+            border-radius: 999px;
+            padding: 14px 18px;
+            color: #fff7e9;
+            font-weight: bold;
+            background: linear-gradient(135deg, #a72a3bdf, #652039e8);
+            box-shadow: 0 7px 25px #0005
+        }
+
+        a:active {
+            transform: scale(.98)
+        }
+
+        .foot {
+            font-size: .75rem;
+            color: #e9cda2;
+            margin-top: 18px
+        }
+
+        .login-form {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px;
+            text-align: right
+        }
+
+        .login-form label {
+            display: grid;
+            gap: 6px;
+            color: #ffe0a2;
+            font-size: .88rem
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 12px;
+            border: 1px solid #e9c17b99;
+            background: #071326bb;
+            color: #fff7e9;
+            font-size: 1rem;
+            outline: none
+        }
+
+        .login-form input:focus {
+            border-color: #ffe0a2;
+            box-shadow: 0 0 0 3px #ffe0a022
+        }
+
+        .login-form button {
+            border: 1px solid #ffe0a0;
+            border-radius: 999px;
+            padding: 14px 18px;
+            color: #fff7e9;
+            font-weight: bold;
+            background: linear-gradient(135deg, #a72a3bdf, #652039e8);
+            box-shadow: 0 7px 25px #0005;
+            font-size: 1rem;
+            cursor: pointer
+        }
+
+        .login-error {
+            display: none;
+            color: #ffd1d1;
+            font-size: .85rem;
+            margin: 0;
+            text-align: center
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card">
+        <div class="mark"></div>
+        <div class="eyebrow"></div>
+        <h1>Our Family</h1>
+        <p><br></p>
+        <form class="login-form" id="loginForm">
+            <label>Username<input id="username" name="username" type="text" placeholder="Enter username"
+                    autocomplete="username" required></label>
+            <label>Password<input id="password" name="password" type="password" placeholder="Enter password"
+                    autocomplete="current-password" required></label>
+            <button type="submit">𝓛𝓸𝓰𝓲𝓷 </button>
+            <p class="login-error" id="loginError">اسم المستخدم أو كلمة المرور غير صحيحة.</p>
+        </form>
+        <div class="foot">Happy New Year 2027 🎆</div>
+    </main>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value.trim(); const password = document.getElementById('password').value;
+            if (username === 'family' && password === '00:00') { window.location.href = 'page2.html'; }
+            else { document.getElementById('loginError').style.display = 'block'; }
+        });
+    </script>
+</body>
+
+</html>
